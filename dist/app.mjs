@@ -17,6 +17,7 @@ function render(){
  }));
  if(!v.rows.length)$('items').textContent='No entries yet.';
  $('help').textContent=v.help;
+ insight(state,v);
  $('feed').replaceChildren(...(state.log||[]).slice(0,6).map(l=>node('li',l)));
  $('feed').hidden=!state.log?.length;
  }catch{msg('Unable to read this browser’s data. Check local storage or clear this tool.',true)}
@@ -41,4 +42,22 @@ $('clear').onclick=()=>{if(confirm('Clear all saved entries for this tool in thi
 $('print').onclick=()=>window.print();
 window.addEventListener('storage',e=>{if(e.key===key){render();msg('Updated from another tab.')}});
 window.addEventListener('pageshow',render);
+render();
+
+function download(data){
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,(_,v)=>typeof v==='bigint'?String(v):v,2)],{type:'application/json'}));
+ a.href=url;a.download='vamshi-shelfsignal-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('download').onclick=()=>download({project:'ShelfSignal',saved:read(),report:view(read(),values(),Date.now())});
+function insight(s,v){
+ const box=$('insight');box.replaceChildren();
+ const low=s.rows.filter(r=>r.count<=r.min);
+ box.append(node('b','Reorder list'));
+ if(!low.length)box.append(node('p','No items below or at threshold.'));
+ for(const r of low){
+ const b=node('button',r.name+' · Prepare receipt for '+(2*r.min-r.count),'secondary');
+ b.onclick=()=>{const f=$('input').elements;f.sku.value=r.name;f.qty.value=2*r.min-r.count;f.mode.value='Receive';f.qty.focus();msg('Confirm the quantity after delivery.')};box.append(b)
+ }
+}
 render();

@@ -9,7 +9,7 @@ function num(x,min,max){const n=Number(x);if(!Number.isSafeInteger(n)||n<min||n>
 export const initial=()=>({rows:[],next:1});
 export function change(s,a,d,id){
  if(a==='Remove'){if(s.rows.find(x=>x.id===id)?.count)throw Error('Use remaining units first.');return remove(s,id)}
- const name=label(d.sku),n=num(d.qty,1,999999);
+ const name=label(d.sku),n=num(d.qty,1,d.mode==='Set threshold'?999999:1999998);
  let r=s.rows.find(x=>same(x.name,name));
  if(!r){if(d.mode!=='Receive')throw Error('Receive this item first.');r={id:s.next++,name,count:0,min:5};s.rows.push(r)}
  if(d.mode==='Use'){if(n>r.count)throw Error('Insufficient stock.');r.count-=n}

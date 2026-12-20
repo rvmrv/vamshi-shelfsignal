@@ -22,3 +22,7 @@ Visit http://127.0.0.1:8080 and open a second tab. Deploy dist to an HTTPS stati
 ## Boundaries
 
 This is an independent AI-assisted, single-browser project. Anyone with this browser profile can access or edit saved entries. There is no server, backup, user authentication or cross-device collaboration. Use non-sensitive data. Reset restores the initial state.
+
+## Practical walkthrough
+
+Select a low-stock item to prepare a receipt. Confirm only when stock arrives. Export the current report and state to JSON.
